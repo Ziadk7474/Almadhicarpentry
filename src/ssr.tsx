@@ -1,0 +1,24 @@
+import { StrictMode } from 'react';
+import { renderToString } from 'react-dom/server';
+import P0 from './entries/index.page';
+import P1 from './entries/products.page';
+import P2 from './entries/custom-pallets.page';
+import P3 from './entries/new-pallets.page';
+import P4 from './entries/used-pallets.page';
+import P5 from './entries/heavy-duty-pallets.page';
+import P6 from './entries/plastic-pallets.page';
+import P7 from './entries/boxes-and-crates.page';
+import P8 from './entries/furniture-pallets.page';
+import P9 from './entries/wood-shavings.page';
+import P10 from './entries/we-buy.page';
+import P11 from './entries/delivery.page';
+import P12 from './entries/about.page';
+import P13 from './entries/contact.page';
+import P14 from './entries/faq.page';
+import P15 from './entries/privacy.page';
+import P16 from './entries/terms.page';
+import P17 from './entries/cookies.page';
+import P18 from './entries/accessibility.page';
+import P19 from './entries/404.page';
+const MAP: Record<string, () => JSX.Element> = { 'index': P0, 'products': P1, 'custom-pallets': P2, 'new-pallets': P3, 'used-pallets': P4, 'heavy-duty-pallets': P5, 'plastic-pallets': P6, 'boxes-and-crates': P7, 'furniture-pallets': P8, 'wood-shavings': P9, 'we-buy': P10, 'delivery': P11, 'about': P12, 'contact': P13, 'faq': P14, 'privacy': P15, 'terms': P16, 'cookies': P17, 'accessibility': P18, '404': P19 };
+export function render(slug: string) { const Page = MAP[slug]; return renderToString(<StrictMode><Page /></StrictMode>); }
