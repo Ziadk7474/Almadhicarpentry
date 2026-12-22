@@ -821,3 +821,32 @@ html.r-on [data-r]:not(.in) .pcard-ph img, html.r-on [data-r]:not(.in) .step-ph 
 /* section headings slide in from the left a little */
 html.r-on .sh[data-r]:not(.in) { transform: translateX(-24px); }
 @media (prefers-reduced-motion: reduce) { .ttl .w > span, .ph-img, .ph-img img { animation: none; } }
+
+/* ================= BUILDER FIELDS v2 =================
+   the unit sits next to the label, so the box only holds  −  number  +  and four-digit sizes always fit */
+.bld { grid-template-columns: minmax(0, 1fr) clamp(380px, 33vw, 540px); }
+.bcard { container-type: inline-size; }
+.nf label.nf-l { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.nf label > span { min-width: 0; overflow-wrap: anywhere; }
+.nf label .nf-u { font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--ink-3); letter-spacing: .02em; text-transform: lowercase; flex: none; }
+.nf-box.step { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; }
+.nf-box.step button { width: 100%; }
+.nf-box.step input { min-width: 0; padding: 0 2px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; font-size: 17px; }
+.nf-box.step button:first-child { border-radius: 13px 0 0 13px; }
+.nf-box.step button:last-child { border-radius: 0 13px 13px 0; }
+@media (hover: hover) { .nf-box.step button:not(:disabled):hover { background: var(--bg); color: var(--ink); } }
+.nf-box.step button:not(:disabled):active { background: var(--bg-2); }
+/* size row: three across when there is room, otherwise length on its own line and width + height under it */
+.nf-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@container (max-width: 470px) {
+  .nf-grid.three { grid-template-columns: 1fr 1fr; }
+  .nf-grid.three > :first-child { grid-column: 1 / -1; }
+}
+@container (max-width: 300px) {
+  .nf-grid, .nf-grid.three { grid-template-columns: 1fr; }
+  .nf-grid.three > :first-child { grid-column: auto; }
+}
+@media (max-width: 1000px) {
+  .bld { grid-template-columns: 1fr; }
+  .bld-panel { max-width: 760px; width: 100%; margin-inline: auto; }
+}

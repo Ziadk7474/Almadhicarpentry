@@ -15,13 +15,12 @@ function Num({ label, value, onChange, min, max, step = 10, unit = 'mm', hint }:
   const id = useId();
   return (
     <div className="nf">
-      <label htmlFor={id}>{label}</label>
-      <div className="nf-box">
+      <label htmlFor={id} className="nf-l"><span>{label}</span><i className="nf-u">{unit}</i></label>
+      <div className="nf-box step">
         <button type="button" aria-label={`Less ${label.toLowerCase()}`} onClick={() => onChange(clampN(value - step, min, max))} disabled={value <= min}><I n="minus" s /></button>
         <input id={id} type="number" inputMode="numeric" value={txt} min={min} max={max} step={step}
           onChange={e => { setTxt(e.target.value); commit(e.target.value); }}
           onBlur={() => { const n = Math.round(+txt); const c = Number.isFinite(n) ? clampN(n, min, max) : value; onChange(c); setTxt(String(c)); }} />
-        <em>{unit}</em>
         <button type="button" aria-label={`More ${label.toLowerCase()}`} onClick={() => onChange(clampN(value + step, min, max))} disabled={value >= max}><I n="plus" s /></button>
       </div>
       {hint && <small>{hint}</small>}
