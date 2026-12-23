@@ -1,0 +1,1 @@
+import{i as e,n as t,t as n}from"./react-CDMXZTiC.js";import"./Layout-BIVMg9Mv.js";import{t as r}from"./ProductDetail-Cb-zgyHh.js";var i=e(),a=t(),o=n();a.hydrateRoot(document.getElementById(`root`),o.jsx(i.StrictMode,{children:o.jsx(()=>o.jsx(r,{slug:`plastic-pallets`}),{})}));
