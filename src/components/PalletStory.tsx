@@ -164,8 +164,6 @@ export function PalletStory() {
       const ric = (window as unknown as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
       idle = ric ? ric(start, { timeout: 700 }) : window.setTimeout(start, 150);
     };
-    kick.forEach(e => addEventListener(e, start, { passive: true, once: true }));
-    if (document.readyState === 'complete') soon(); else addEventListener('load', soon, { once: true });
     const boot = () => import('../three/engine').then(({ PalletView }) => {
       if (gone || !cv.current) return;
       try {
@@ -175,6 +173,7 @@ export function PalletStory() {
         requestAnimationFrame(() => cv.current?.classList.add('on'));
       } catch { /* no WebGL: the text and buttons still work */ }
     });
+    void soon; start();
     return () => { gone = true; void idle; kick.forEach(e => removeEventListener(e, start)); removeEventListener('load', soon); io.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); cancelAnimationFrame(raf); view?.dispose(); };
   }, []);
 
@@ -208,6 +207,11 @@ export function PalletStory() {
           <div className="btns rise d3">
             <a className="btn btn-acc" href="custom-pallets.html"><I n="cube" s />Build your pallet</a>
             <a className="btn btn-line" href="products.html">View products<I n="arrow" s className="arr" /></a>
+          </div>
+          <div className="hs-facts rise d4">
+            <span><I n="calendar" s />Since 2003</span>
+            <span><I n="pin" s />Own yard in Al Sajaa</span>
+            <span><I n="truck" s />Delivery to all seven emirates</span>
           </div>
         </div>
 

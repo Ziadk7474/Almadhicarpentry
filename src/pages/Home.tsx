@@ -77,7 +77,7 @@ export default function Home() {
               </div>
             </div>
             <figure className="founder-fig" data-r>
-              <img className="fz" src={IMG('founder-700.webp')} alt="Bilal Ahmed, founder of Al Madhi Carpentry" loading="lazy" width="700" height="1024" />
+              <img src={IMG('founder-700.webp')} decoding="async" alt="Bilal Ahmed, founder of Al Madhi Carpentry" loading="lazy" width="700" height="1024" />
               <figcaption><b>Bilal Ahmed</b><span>Founder</span></figcaption>
             </figure>
           </div>

@@ -97,13 +97,14 @@ export function About() {
       <section className="sec" aria-labelledby="founder-t">
         <div className="wrap">
           <div className="founder" data-r>
-            <img className="fz" src={IMG('founder-700.webp')} alt="Bilal Ahmed, founder of Al Madhi Carpentry" loading="lazy" width="700" height="1024" />
+            <img src={IMG('founder-700.webp')} alt="Bilal Ahmed, founder of Al Madhi Carpentry" loading="lazy" decoding="async" width="700" height="1024" />
             <div className="founder-tx">
+              <span className="fq" aria-hidden="true">&ldquo;</span>
               <p className="eyebrow" id="founder-t">Message from the founder</p>
               <blockquote>Every pallet carries our name.</blockquote>
               <p>When I started Al Madhi Carpentry in 2003, it was a small yard with one rule: every pallet had to be one our customers could rely on.</p>
               <p>More than twenty years later, that rule has not changed. Whether it is one custom pallet or a large shipment, it leaves our yard with our name on it. I am grateful to every customer, supplier and member of our team who has been part of this.</p>
-              <div className="sig"><b>Bilal Ahmed</b><span>Founder, Al Madhi Carpentry</span></div>
+              <div className="fsig"><div><b>Bilal Ahmed</b><span>Founder, Al Madhi Carpentry</span></div><em className="fbadge">Since 2003</em></div>
             </div>
           </div>
         </div>
