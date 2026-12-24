@@ -1,0 +1,1 @@
+import{t as e}from"./ProductDetail-CYK4PX13.js";import{g as t}from"./Layout-rldrSj6Y.js";var n=()=>t(e,{slug:`heavy-duty-pallets`});export{n as t};

@@ -1,1 +1,0 @@
-import{i as e,n as t,t as n}from"./react-CDMXZTiC.js";import"./Layout-B5pDGRdm.js";import{t as r}from"./ProductDetail-BZEfwGxw.js";var i=e(),a=t(),o=n();a.hydrateRoot(document.getElementById(`root`),o.jsx(i.StrictMode,{children:o.jsx(()=>o.jsx(r,{slug:`new-pallets`}),{})}));
