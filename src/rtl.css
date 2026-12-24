@@ -1,0 +1,76 @@
+/* ================= ARABIC PAGES (loaded only on /ar/) ================= */
+@font-face { font-family: "Plex Arabic"; src: url("/assets/fonts/plex-arabic-400.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2066-2069; }
+@font-face { font-family: "Plex Arabic"; src: url("/assets/fonts/plex-arabic-500.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2066-2069; }
+@font-face { font-family: "Plex Arabic"; src: url("/assets/fonts/plex-arabic-600.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2066-2069; }
+@font-face { font-family: "Plex Arabic"; src: url("/assets/fonts/plex-arabic-700.woff2") format("woff2"); font-weight: 700 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2066-2069; }
+:root { --font: "Jakarta", "Plex Arabic", ui-sans-serif, system-ui, sans-serif; }
+/* Arabic letters join, so letter spacing must stay at zero everywhere */
+html[lang="ar"] body, html[lang="ar"] body * { letter-spacing: 0 !important; }
+html[lang="ar"] body { line-height: 1.75; }
+html[lang="ar"] :is(h1, h2, h3, .display, .h2, .h3) { line-height: 1.35; }
+
+/* ================= RIGHT-TO-LEFT LAYOUT ================= */
+[dir="rtl"] .skip { left: auto; right: 12px; }
+[dir="rtl"] .nav-links { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .nav-r { margin-left: 0; margin-right: 14px; }
+@media (max-width: 1080px) { [dir="rtl"] .nav-r { margin-right: auto; } }
+[dir="rtl"] .nav .brand { margin-left: 0; margin-right: 14px; }
+@media (max-width: 700px) { [dir="rtl"] .nav .brand { margin-right: 8px; } }
+/* arrows point the way you read */
+[dir="rtl"] .i-arrow, [dir="rtl"] .i-chev, [dir="rtl"] .i-truck { transform: scaleX(-1); }
+[dir="rtl"] .btn:hover .arr { transform: scaleX(-1) translateX(3px); }
+[dir="rtl"] .nav-links > a[aria-expanded="true"] .nav-chev { transform: rotate(180deg); }
+[dir="rtl"] .sheet-group.open .i-chev { transform: rotate(180deg); }
+/* home hero: words on the right, pallet on the left */
+[dir="rtl"] .hs-copy.c0, [dir="rtl"] .hs-copy.c1, [dir="rtl"] .hs-copy.c2 { left: auto; right: var(--edge); }
+[dir="rtl"] .hs.stack .hs-copy.c0, [dir="rtl"] .hs.stack .hs-copy.c1, [dir="rtl"] .hs.stack .hs-copy.c2 { right: var(--g); left: var(--g); }
+@media (max-width: 700px) { [dir="rtl"] .hs-copy.c0 { text-align: right; } }
+[dir="rtl"] .hs-prog { right: auto; left: var(--g); }
+[dir="rtl"] .hs-glow .g1 { left: 36%; } [dir="rtl"] .hs-glow .g2 { left: 34%; } [dir="rtl"] .hs-glow .g3 { left: 40%; }
+[dir="rtl"] .hs.stack .hs-glow .g1, [dir="rtl"] .hs.stack .hs-glow .g2, [dir="rtl"] .hs.stack .hs-glow .g3 { left: 50%; }
+[dir="rtl"] .hs-hint { left: 28%; }
+[dir="rtl"] .hs.stack .hs-hint { left: 50%; }
+[dir="rtl"] .ptag, [dir="rtl"] .hs.light .ptag { padding: 8px 8px 8px 16px; }
+[dir="rtl"] .stepc-bar { direction: rtl; }
+/* facts row dividers */
+[dir="rtl"] .fact { border-left: 0; border-right: 1px solid var(--line); }
+[dir="rtl"] .fact:first-child { border-right: 0; padding-left: clamp(14px, 2vw, 30px); padding-right: 0; }
+@media (max-width: 760px) { [dir="rtl"] .fact:nth-child(3) { border-right: 0; padding-right: 0; } }
+[dir="rtl"] .strip figcaption { left: auto; right: 12px; }
+[dir="rtl"] .teaser-view .hint, [dir="rtl"] .bv-hint { left: auto; right: 16px; }
+[dir="rtl"] .qa button, [dir="rtl"] .presets button, [dir="rtl"] .ccard { text-align: right; }
+[dir="rtl"] .map-zoom { right: auto; left: 14px; }
+[dir="rtl"] .times dd { text-align: left; }
+[dir="rtl"] .nf-box em { padding-right: 0; padding-left: 2px; }
+[dir="rtl"] .nf-box.solo input { text-align: right; padding-left: 0; padding-right: 14px; }
+[dir="rtl"] .nf-box.solo em { padding-right: 0; padding-left: 14px; }
+[dir="rtl"] .nf select { padding-right: 14px; padding-left: 38px; }
+[dir="rtl"] .nf .sel .i { right: auto; left: 13px; }
+[dir="rtl"] .bdet summary i { margin-right: 5px; margin-left: auto; }
+[dir="rtl"] .founder-tx .fsig .fbadge { margin-left: 0; margin-right: auto; }
+@media (max-width: 420px) { [dir="rtl"] .founder-tx .fsig .fbadge { margin-right: 0; } }
+[dir="rtl"] .cust-grid.rows .cust-logo { border-right: 0; border-left: 1px solid var(--line); }
+@media (max-width: 700px) { [dir="rtl"] .cust-grid.rows .cust-logo { border-left: 0; } }
+/* quote sheet and cookie notice */
+[dir="rtl"] .qs-x { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .qs-seg-pill { left: auto; right: 4px; }
+[dir="rtl"] .qf2-sel select { padding-right: 14px; padding-left: 40px; }
+[dir="rtl"] .qf2-sel .i { right: auto; left: 14px; }
+[dir="rtl"] .qf2-unit input { padding-right: 14px; padding-left: 80px; }
+[dir="rtl"] .qf2-unit em { right: auto; left: 14px; }
+[dir="rtl"] .ck { left: auto; right: 20px; }
+@media (max-width: 640px) { [dir="rtl"] .ck { left: 12px; right: 12px; } }
+[dir="rtl"] .ckp-n span { margin-left: 0; margin-right: 4px; }
+[dir="rtl"] .sw i { left: auto; right: 3px; }
+[dir="rtl"] .sw[aria-checked="true"] i { transform: translateX(-20px); }
+/* legal pages */
+[dir="rtl"] .toc a { padding: 6px 14px 6px 0; border-left: 0; border-right: 2px solid var(--line); }
+[dir="rtl"] .toc a:hover, [dir="rtl"] .toc a.on { border-color: var(--acc); }
+[dir="rtl"] .prose ul, [dir="rtl"] .prose ol { padding-left: 0; padding-right: 1.25em; }
+[dir="rtl"] .prose li { padding-left: 0; padding-right: 2px; }
+[dir="rtl"] .prose th, [dir="rtl"] .prose td { text-align: right; padding: 12px 0 12px 12px; }
+/* numbers, emails and phone numbers stay left to right */
+[dir="rtl"] a[href^="tel:"], [dir="rtl"] a[href^="mailto:"] { unicode-bidi: isolate; }
+[dir="rtl"] input[type="tel"], [dir="rtl"] input[type="email"] { direction: ltr; text-align: right; }
+/* drawings keep their left-to-right label placement (Arabic words still join correctly) */
+[dir="rtl"] svg { direction: ltr; }

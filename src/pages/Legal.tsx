@@ -3,6 +3,8 @@ import { Layout } from '../components/Layout';
 import { PageHeader } from '../components/Sections';
 import { openCookieSettings } from '../components/Cookies';
 import legal from '../content/legal.json';
+import legalAr from '../content/legal-ar.json';
+import { isAr } from '../lib/i18n';
 
 const TITLES: Record<string, [string, string]> = {
   privacy: ['Privacy policy', 'Privacy'], terms: ['Terms and conditions', 'Terms'], cookies: ['Cookie policy', 'Cookies'], accessibility: ['Accessibility', 'Accessibility']
@@ -10,7 +12,7 @@ const TITLES: Record<string, [string, string]> = {
 type Doc = { lead: string; date: string; toc: [string, string][]; doc: string };
 
 export default function Legal({ slug }: { slug: keyof typeof TITLES }) {
-  const d = (legal as Record<string, Doc>)[slug];
+  const d = ((isAr() ? legalAr : legal) as Record<string, Doc>)[slug];
   const [title, crumb] = TITLES[slug];
   const [cur, setCur] = useState('');
   useEffect(() => {

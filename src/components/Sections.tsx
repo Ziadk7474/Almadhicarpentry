@@ -3,6 +3,7 @@ import { EMIRATES, IMG, PHONE_DISPLAY, PHONE_TEL, PRODUCTS, type ProductKey } fr
 import { useQuote } from './Quote';
 import { productHref } from '../lib/pages';
 import { I } from './Icons';
+import { isAr, t } from '../lib/i18n';
 
 /* ---------- page header: light, with an optional photo on the right ---------- */
 export function PageHeader({ crumb, eyebrow, title, lead, img, alt, children }: { crumb: string; eyebrow?: string; title: string; lead?: string; img?: string; alt?: string; children?: ReactNode }) {
@@ -47,7 +48,7 @@ export function Facts() {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current; if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const nums = [...el.querySelectorAll<HTMLElement>('b')].filter(b => /^\d+$/.test(b.textContent || ''));
+    const nums = [...el.querySelectorAll<HTMLElement>('b')].filter(b => /^\d{1,3}$/.test(b.textContent || '')); /* a year is never counted up */
     if (el.getBoundingClientRect().top > innerHeight) nums.forEach(b => { const to = +(b.textContent || 0); b.dataset.to = String(to); b.textContent = String(to > 1000 ? to - 23 : 0); });
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return; io.disconnect();
@@ -173,7 +174,10 @@ export function CTA() {
         <p className="dband-k">Get a quote</p>
         <h2 className="dband-h" id="cta-t">
           <span>Delivered to</span>
-          <span className="dband-rot" aria-hidden="true"><span className="word" key={name}>{[...name].map((c, j) => <span key={j} style={{ animationDelay: `${j * 0.024}s` }}>{c === ' ' ? '\u00a0' : c}</span>)}</span></span>
+          <span className="dband-rot" aria-hidden="true"><span className="word" key={name}>{isAr()
+            /* Arabic letters join, so the whole name comes in as one piece */
+            ? <span className="whole">{t(name)}</span>
+            : [...name].map((c, j) => <span key={j} style={{ animationDelay: `${j * 0.024}s` }}>{c === ' ' ? '\u00a0' : c}</span>)}</span></span>
           <span className="sr">all seven emirates</span>
         </h2>
         <p className="dband-l">Send us the size, the quantity and the load it will carry. We will send the price the same working day.</p>
@@ -205,5 +209,72 @@ export function FAQ() {
         </div>
       ))}
     </div>
+  );
+}
+
+/* ---------- our regular customers ---------- */
+const CUSTOMERS = [
+  { k: 'consent', logo: 'consent.svg', w: 400, h: 178, name: 'Consent FZCO', alt: 'Consent FZCO logo', tag: '20 years, five branches',
+    short: 'Consent FZCO has bought its pallets from us for 20 years, for all five of its branches. A partnership built on steady supply and trust.',
+    long: 'Consent FZCO has ordered from us for 20 years, and today we supply all five of its branches. That kind of trust is earned one delivery at a time: the right pallets, on the agreed day, every time.' },
+  { k: 'total', logo: 'totalenergies.webp', w: 720, h: 524, name: 'TotalEnergies Marketing Middle East FZE', alt: 'TotalEnergies logo', tag: 'Global energy company',
+    short: 'TotalEnergies Marketing Middle East FZE orders from us regularly, and we are proud of a very good working relationship built on supply they can count on.',
+    long: 'TotalEnergies Marketing Middle East FZE, part of TotalEnergies, one of the world\u2019s major energy companies, orders from us regularly. We value a very good business relationship with their team, built on clear quotes and reliable delivery.' },
+  { k: 'sharlu', logo: 'sharlu.webp', w: 640, h: 653, name: 'Sharjah National Lube Oil Co. LLC (Sharlu)', alt: 'Sharlu logo', tag: 'UAE lubricants maker since 1975',
+    short: 'Sharjah National Lube Oil Co. LLC, known as Sharlu, is a regular customer and a business relationship we value highly.',
+    long: 'Sharjah National Lube Oil Co. LLC, known as Sharlu, has made lubricants in the UAE since 1975. It is a regular customer, and a relationship we value highly.' },
+];
+export function Customers({ detail = false }: { detail?: boolean }) {
+  return (
+    <section className={`sec cust${detail ? ' white' : ''}`} aria-labelledby="cust-t">
+      <div className="wrap">
+        <div className="sh" data-r>
+          <div>
+            <p className="eyebrow">{detail ? 'Our customers' : 'Trusted by'}</p>
+            <h2 className="h2" id="cust-t">{detail ? 'The companies that keep coming back' : 'Regular customers, long relationships'}</h2>
+            <p className="lead">{detail ? 'Most of our work comes from customers who order again and again. These are three of the biggest, and we are proud of every one of these relationships.' : 'Some of the best known companies in the UAE have relied on our pallets for years.'}</p>
+          </div>
+        </div>
+        <div className={`cust-grid${detail ? ' rows' : ''}`}>
+          {CUSTOMERS.map((c, i) => (
+            <article className={`cust-c c-${c.k}`} key={c.k} data-r style={{ transitionDelay: `${i * 110}ms` }}>
+              <div className="cust-logo"><img src={IMG(c.logo)} alt={c.alt} width={c.w} height={c.h} loading="lazy" decoding="async" /></div>
+              <div className="cust-tx">
+                <p className="cust-tag">{c.tag}</p>
+                <h3>{c.name}</h3>
+                <p>{detail ? c.long : c.short}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="cust-more" data-r>{detail ? 'We also supply many other businesses across the UAE, from small workshops to large warehouses.' : 'We also supply many other businesses across the UAE.'}</p>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- a short, gentle guide to choosing a pallet ---------- */
+export function PalletGuide() {
+  const items: [string, string, string][] = [
+    ['ruler', 'The size', '100 × 120 cm is the size used most in the UAE. Euro pallets are 80 × 120 cm. Any other size can be made to order.'],
+    ['layers', 'How it is lifted', 'Block pallets take forks from all four sides. Stringer pallets take them from two.'],
+    ['shield', 'Where it is going', 'Wooden pallets for export need ISPM-15 heat treatment and a stamp. Plastic pallets do not.'],
+  ];
+  return (
+    <section className="sec tight" aria-labelledby="pg-t">
+      <div className="wrap">
+        <div className="sh" data-r><div><p className="eyebrow">A quick guide</p><h2 className="h2" id="pg-t">Choosing the right pallet</h2>
+          <p className="lead">Three questions decide most orders. If you are not sure, tell us what you are moving and we will suggest the build.</p></div></div>
+        <div className="pguide">
+          {items.map(([ic, t, d], i) => (
+            <div className="pguide-c" key={t} data-r style={{ transitionDelay: `${i * 90}ms` }}>
+              <span className="feat-ic"><I n={ic} /></span>
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

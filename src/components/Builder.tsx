@@ -1,3 +1,4 @@
+import { isAr } from '../lib/i18n';
 import { INK, BARS, ORANGE, WARM } from '../lib/logo';
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { DELIVERY, HEAT, SIZES, PHONE_DISPLAY } from '../lib/data';
@@ -53,15 +54,17 @@ function compose(view: PalletView, s: Spec) {
   /* the real logo, warm white letters and orange boards, 60 px tall in the dark bar */
   const k = 60 / 941; x.save(); x.translate(40, 18); x.scale(k, k); x.translate(-270, -270); x.translate(0, 1483); x.scale(0.1, -0.1);
   x.fillStyle = WARM; x.fill(new Path2D(INK)); x.fillStyle = ORANGE; x.fill(new Path2D(BARS)); x.restore();
-  x.fillStyle = '#c9bfb2'; x.font = '500 22px Jakarta, sans-serif'; x.textAlign = 'right'; x.fillText(`Custom pallet request  ·  ${PHONE_DISPLAY}`, W - 40, 57); x.textAlign = 'left';
-  x.fillStyle = '#1b1815'; x.font = '800 44px Jakarta, sans-serif'; x.fillText(`${s.L} × ${s.W} × ${s.H} mm`, 60, 930);
-  const rows = specLines(s).filter(r => r[0] !== 'Size'), sm = summary(s);
-  rows.push(['Nails on the top deck', `${sm.nails}`]);
-  x.font = '500 23px Jakarta, sans-serif';
+  const A = isAr(), F = A ? '"Plex Arabic", Jakarta, sans-serif' : 'Jakarta, sans-serif';
+  x.fillStyle = '#c9bfb2'; x.font = `500 22px ${F}`; x.textAlign = 'right'; x.fillText(A ? `طلب طبلية بمقاس خاص  ·  ${PHONE_DISPLAY}` : `Custom pallet request  ·  ${PHONE_DISPLAY}`, W - 40, 57); x.textAlign = 'left';
+  if (A) { x.direction = 'rtl'; x.textAlign = 'right'; }
+  x.fillStyle = '#1b1815'; x.font = `800 44px ${F}`; x.fillText(A ? `${s.L} × ${s.W} × ${s.H} مم` : `${s.L} × ${s.W} × ${s.H} mm`, A ? W - 60 : 60, 930);
+  const rows = specLines(s).filter((_, i) => i !== 1), sm = summary(s);
+  rows.push([A ? 'المسامير في السطح العلوي' : 'Nails on the top deck', `${sm.nails}`]);
+  x.font = `500 23px ${F}`;
   rows.forEach(([k, v], i) => {
-    const col = i % 2, row = Math.floor(i / 2), X = 60 + col * 760, Y = 990 + row * 62;
-    x.fillStyle = '#8a8076'; x.font = '600 19px Jakarta, sans-serif'; x.fillText(k.toUpperCase(), X, Y);
-    x.fillStyle = '#1b1815'; x.font = '600 24px Jakarta, sans-serif';
+    const col = i % 2, row = Math.floor(i / 2), X = A ? W - 60 - col * 760 : 60 + col * 760, Y = 990 + row * 62;
+    x.fillStyle = '#8a8076'; x.font = `600 19px ${F}`; x.fillText(A ? k : k.toUpperCase(), X, Y);
+    x.fillStyle = '#1b1815'; x.font = `600 24px ${F}`;
     let t = v; while (x.measureText(t).width > 700 && t.length > 8) t = t.slice(0, -2); if (t !== v) t = t.trimEnd() + '…';
     x.fillText(t, X, Y + 30);
   });
@@ -96,9 +99,9 @@ export function Builder({ head }: { head?: ReactNode }) {
     const P = (x: number, y: number, z: number) => v.project(x, y, z);
     const seg = (a: any, b: any, t: string, dx: number, dy: number) => `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/><line class="t" x1="${a.x}" y1="${a.y - 5}" x2="${a.x}" y2="${a.y + 5}"/><line class="t" x1="${b.x}" y1="${b.y - 5}" x2="${b.x}" y2="${b.y + 5}"/><text x="${(a.x + b.x) / 2 + dx}" y="${(a.y + b.y) / 2 + dy}" text-anchor="middle">${t}</text>`;
     svg.innerHTML =
-      seg(P(-sp.L / 2, 0, sz * (sp.W / 2 + o2)), P(sp.L / 2, 0, sz * (sp.W / 2 + o2)), `L ${sp.L} mm`, 0, 24) +
-      seg(P(sx * (sp.L / 2 + o2), 0, -sp.W / 2), P(sx * (sp.L / 2 + o2), 0, sp.W / 2), `W ${sp.W} mm`, 18 * sx, 22) +
-      seg(P(-sx * (sp.L / 2 + o2), 0, sz * sp.W / 2), P(-sx * (sp.L / 2 + o2), sp.H, sz * sp.W / 2), `H ${sp.H}`, -30 * sx, 4);
+      seg(P(-sp.L / 2, 0, sz * (sp.W / 2 + o2)), P(sp.L / 2, 0, sz * (sp.W / 2 + o2)), isAr() ? `الطول ${sp.L} مم` : `L ${sp.L} mm`, 0, 24) +
+      seg(P(sx * (sp.L / 2 + o2), 0, -sp.W / 2), P(sx * (sp.L / 2 + o2), 0, sp.W / 2), isAr() ? `العرض ${sp.W} مم` : `W ${sp.W} mm`, 18 * sx, 22) +
+      seg(P(-sx * (sp.L / 2 + o2), 0, sz * sp.W / 2), P(-sx * (sp.L / 2 + o2), sp.H, sz * sp.W / 2), isAr() ? `${sp.H} مم` : `H ${sp.H}`, -30 * sx, 4);
   };
 
   useEffect(() => {

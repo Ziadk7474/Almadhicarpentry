@@ -1,3 +1,4 @@
+import { isAr, t, arN, BOARDS, PALLETS } from './i18n';
 /* Pallet description used by the 3D view, the builder form and the quote message.
    All sizes are in millimetres.
    Axes: x runs along the pallet length (L), z along the width (W), y is up.
@@ -94,20 +95,20 @@ export function build(sIn: Spec) {
 
 export interface Check { errors: string[]; warns: string[] }
 export function check(s: Spec): Check {
-  const e: string[] = [], w: string[] = [];
+  const e: string[] = [], w: string[] = [], A = isAr();
   const tw = topWidths(s).reduce((a, b) => a + b, 0);
-  if (tw > s.L) e.push(`The top boards do not fit: ${s.topN} boards need ${tw} mm, but the pallet is ${s.L} mm long. Use fewer or narrower boards.`);
+  if (tw > s.L) e.push(A ? `الألواح العلوية لا تتسع: ${arN(s.topN, BOARDS)} تحتاج إلى ${tw} مم، لكن طول الطبلية ${s.L} مم. استخدم ألواحًا أقل أو أضيق.` : `The top boards do not fit: ${s.topN} boards need ${tw} mm, but the pallet is ${s.L} mm long. Use fewer or narrower boards.`);
   const sh = supportH(s);
   if (s.kind === 'block') {
-    if (s.crossN * s.crossW > s.W) e.push(`The cross boards do not fit: ${s.crossN} × ${s.crossW} mm is more than the ${s.W} mm width.`);
-    if (s.blockN * s.blockW > s.L) e.push(`The blocks do not fit: ${s.blockN} × ${s.blockW} mm is more than the ${s.L} mm length.`);
-    if (sh < 30) e.push(`The blocks would be only ${sh} mm high. Raise the total height or use thinner boards.`);
-    else if (sh < 70) w.push(`Blocks are ${sh} mm high. Under about 70 mm, forks and pallet jacks may not fit.`);
+    if (s.crossN * s.crossW > s.W) e.push(A ? `الألواح العرضية لا تتسع: ${s.crossN} × ${s.crossW} مم أكثر من العرض البالغ ${s.W} مم.` : `The cross boards do not fit: ${s.crossN} × ${s.crossW} mm is more than the ${s.W} mm width.`);
+    if (s.blockN * s.blockW > s.L) e.push(A ? `المكعبات لا تتسع: ${s.blockN} × ${s.blockW} مم أكثر من الطول البالغ ${s.L} مم.` : `The blocks do not fit: ${s.blockN} × ${s.blockW} mm is more than the ${s.L} mm length.`);
+    if (sh < 30) e.push(A ? `ارتفاع المكعبات سيكون ${sh} مم فقط. زِد الارتفاع الكلي أو استخدم ألواحًا أرق.` : `The blocks would be only ${sh} mm high. Raise the total height or use thinner boards.`);
+    else if (sh < 70) w.push(A ? `ارتفاع المكعبات ${sh} مم. إذا قلّ عن 70 مم تقريبًا، قد لا تدخل شوكات الرافعة وعربات الطبليات.` : `Blocks are ${sh} mm high. Under about 70 mm, forks and pallet jacks may not fit.`);
   } else {
-    if (s.strN * s.strW + 2 * s.overhang > s.W) e.push(`The stringers do not fit across the ${s.W} mm width. Use fewer stringers or less overhang.`);
-    if (sh < 30) e.push(`The stringers would be only ${sh} mm high. Raise the total height or use thinner boards.`);
-    else if (sh < 70) w.push(`Stringers are ${sh} mm high. Under about 70 mm, forks may not fit.`);
-    if (bottomOf(s) === 'deck' && s.botN * s.botW > s.L) e.push(`The bottom boards do not fit: ${s.botN} × ${s.botW} mm is more than the ${s.L} mm length.`);
+    if (s.strN * s.strW + 2 * s.overhang > s.W) e.push(A ? `العوارض لا تتسع في العرض البالغ ${s.W} مم. استخدم عوارض أقل أو بروزًا أقل.` : `The stringers do not fit across the ${s.W} mm width. Use fewer stringers or less overhang.`);
+    if (sh < 30) e.push(A ? `ارتفاع العوارض سيكون ${sh} مم فقط. زِد الارتفاع الكلي أو استخدم ألواحًا أرق.` : `The stringers would be only ${sh} mm high. Raise the total height or use thinner boards.`);
+    else if (sh < 70) w.push(A ? `ارتفاع العوارض ${sh} مم. إذا قلّ عن 70 مم تقريبًا، قد لا تدخل شوكات الرافعة.` : `Stringers are ${sh} mm high. Under about 70 mm, forks may not fit.`);
+    if (bottomOf(s) === 'deck' && s.botN * s.botW > s.L) e.push(A ? `ألواح القاعدة لا تتسع: ${s.botN} × ${s.botW} مم أكثر من الطول البالغ ${s.L} مم.` : `The bottom boards do not fit: ${s.botN} × ${s.botW} mm is more than the ${s.L} mm length.`);
   }
   return { errors: e, warns: w };
 }
@@ -120,15 +121,34 @@ export function summary(s: Spec) {
 }
 
 export const kindLabel = (s: Spec) => {
-  if (s.kind === 'block') return s.bottom === 'perimeter' ? 'Block pallet, four-way entry, perimeter base' : 'Block pallet, four-way entry';
+  const A = isAr();
+  if (s.kind === 'block') return s.bottom === 'perimeter' ? (A ? 'طبلية بمكعبات، دخول من أربع جهات، بقاعدة إطارية' : 'Block pallet, four-way entry, perimeter base') : (A ? 'طبلية بمكعبات، دخول من أربع جهات' : 'Block pallet, four-way entry');
   const b = bottomOf(s);
-  const extra = [s.overhang > 0 ? 'wing type' : '', b === 'deck' ? (s.botN === s.topN && s.botW === s.topW ? 'reversible' : 'with bottom deck') : ''].filter(Boolean).join(', ');
-  return `Stringer pallet, two-way entry${extra ? ', ' + extra : ''}`;
+  const extra = [s.overhang > 0 ? (A ? 'بألواح بارزة' : 'wing type') : '', b === 'deck' ? (s.botN === s.topN && s.botW === s.topW ? (A ? 'بوجهين' : 'reversible') : (A ? 'مع سطح سفلي' : 'with bottom deck')) : ''].filter(Boolean).join(A ? '، ' : ', ');
+  return A ? `طبلية بعوارض، دخول من جهتين${extra ? '، ' + extra : ''}` : `Stringer pallet, two-way entry${extra ? ', ' + extra : ''}`;
 };
 
 /* the parts list, one line each, for the quote message and the picture */
 export function specLines(s: Spec): [string, string][] {
   const b = bottomOf(s), sh = supportH(s);
+  if (isAr()) {
+    const tw = s.topN > 2 && s.edgeW !== s.topW ? `الخارجية بعرض ${s.edgeW} مم والداخلية بعرض ${s.topW} مم` : `بعرض ${s.topN > 2 ? s.topW : s.edgeW} مم`;
+    const r: [string, string][] = [
+      ['نوع الطبلية', kindLabel(s)],
+      ['المقاس', `${s.L} × ${s.W} × ${s.H} مم (الطول × العرض × الارتفاع)`],
+      ['السطح العلوي', `${arN(s.topN, BOARDS)}، بسماكة ${s.topT} مم، ${tw}`]
+    ];
+    if (s.kind === 'block') {
+      r.push(['الألواح العرضية', `${s.crossN}، مقاس ${s.crossW} × ${s.crossT} مم`]);
+      r.push(['المكعبات', `${s.crossN * s.blockN} (${s.blockN} في كل صف)، مقاس ${s.blockW} × ${s.crossW} × ${sh} مم`]);
+      r.push(['القاعدة', b === 'runners' ? `${arN(s.crossN, BOARDS)}، مقاس ${s.crossW} × ${s.botT} مم` : b === 'perimeter' ? `قاعدة إطارية بألواح سماكتها ${s.botT} مم` : 'بدون ألواح قاعدة']);
+    } else {
+      r.push(['العوارض', `${s.strN}، بسماكة ${s.strW} مم وارتفاع ${sh} مم`]);
+      if (s.overhang > 0) r.push(['بروز الألواح', `${s.overhang} مم من كل جهة`]);
+      r.push(['القاعدة', b === 'deck' ? `${arN(s.botN, BOARDS)}، مقاس ${s.botW} × ${s.botT} مم` : 'بدون ألواح قاعدة']);
+    }
+    return r;
+  }
   const topW = s.topN > 2 && s.edgeW !== s.topW ? `outer ${s.edgeW} mm, inner ${s.topW} mm wide` : `${s.topN > 2 ? s.topW : s.edgeW} mm wide`;
   const rows: [string, string][] = [
     ['Pallet type', kindLabel(s)],
@@ -150,6 +170,21 @@ export function specLines(s: Spec): [string, string][] {
 export interface Order { qty: string; delivery: string; heat: string; notes: string; name: string; phone: string; company: string }
 
 export function customMessage(s: Spec, o: Order, withPicture: boolean) {
+  if (isAr()) {
+    const CO = 'منجرة الماضي';
+    const ex: [string, string][] = [['الكمية', arN(o.qty, PALLETS)], ['التوصيل', t(o.delivery)]];
+    if (o.heat === 'Required for export') ex.push(['المعالجة الحرارية', 'مطلوبة (ISPM-15)']);
+    if (o.heat === 'Not sure') ex.push(['المعالجة الحرارية', 'غير متأكد، أرجو النصيحة']);
+    if (o.notes.trim()) ex.push(['ملاحظات', o.notes.trim()]);
+    const all = [...specLines(s), ...ex];
+    const sign = [o.name, o.company].filter(x => x.trim()).join('\n');
+    const pic = withPicture ? '\n\nمرفق صورة ثلاثية الأبعاد للطبلية.' : '';
+    const wa = `مرحبًا ${CO}،\n\nأرغب في عرض سعر لطبلية بمقاس خاص:\n\n${all.map(([k, v]) => `*${k}:* ${v}`).join('\n')}${pic}\n\nشكرًا لكم${sign ? '،\n' + sign : '.'}`;
+    const mailSign = [o.name, o.company, o.phone].filter(x => x.trim()).join('\n');
+    const mail = `السادة فريق ${CO} المحترمين،\n\nأرجو إرسال عرض سعر للطبلية الخاصة التالية:\n\n${all.map(([k, v]) => `${k}: ${v}`).join('\n')}${pic}\n\nمع خالص التحية${mailSign ? '،\n' + mailSign : ''}`;
+    const subj = `طلب عرض سعر: طبلية بمقاس خاص ${s.L} × ${s.W} × ${s.H} مم، ${arN(o.qty, PALLETS)}`;
+    return { wa, mail, subj };
+  }
   const CO = 'Al Madhi Carpentry';
   const lines = specLines(s);
   const extra: [string, string][] = [['Quantity', `${o.qty} pallets`], ['Delivery', o.delivery]];

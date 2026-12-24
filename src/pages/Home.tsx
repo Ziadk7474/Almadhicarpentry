@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Layout } from '../components/Layout';
 import { PalletStory } from '../components/PalletStory';
-import { FAQ, Facts, PhotoStrip, Process, ProductCard, SellBand, Services } from '../components/Sections';
+import { Customers, FAQ, Facts, PalletGuide, PhotoStrip, Process, ProductCard, SellBand, Services } from '../components/Sections';
 import { I } from '../components/Icons';
 import { IMG, PHONE_DISPLAY, PHONE_TEL } from '../lib/data';
 import { PRESETS } from '../lib/spec';
@@ -53,6 +53,7 @@ export default function Home() {
     <Layout page="index">
       <PalletStory />
       <Facts />
+      <Customers />
       <section className="sec" aria-labelledby="prod-t">
         <div className="wrap">
           <div className="sh" data-r>
@@ -64,6 +65,7 @@ export default function Home() {
       </section>
       <PhotoStrip />
       <BuilderTeaser />
+      <PalletGuide />
       <section className="sec" aria-labelledby="about-t">
         <div className="wrap">
           <div className="about">

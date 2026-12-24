@@ -1,5 +1,7 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
+import { setLang, MISS } from './lib/i18n';
+import { AR, AR_RULES } from './lib/ar';
 import P0 from './entries/index.page';
 import P1 from './entries/products.page';
 import P2 from './entries/custom-pallets.page';
@@ -21,4 +23,5 @@ import P17 from './entries/cookies.page';
 import P18 from './entries/accessibility.page';
 import P19 from './entries/404.page';
 const MAP: Record<string, () => JSX.Element> = { 'index': P0, 'products': P1, 'custom-pallets': P2, 'new-pallets': P3, 'used-pallets': P4, 'heavy-duty-pallets': P5, 'plastic-pallets': P6, 'boxes-and-crates': P7, 'furniture-pallets': P8, 'wood-shavings': P9, 'we-buy': P10, 'delivery': P11, 'about': P12, 'contact': P13, 'faq': P14, 'privacy': P15, 'terms': P16, 'cookies': P17, 'accessibility': P18, '404': P19 };
-export function render(slug: string) { const Page = MAP[slug]; return renderToString(<StrictMode><Page /></StrictMode>); }
+export function render(slug: string, lang: 'en' | 'ar' = 'en') { setLang(lang, AR, AR_RULES); const Page = MAP[slug]; const html = renderToString(<StrictMode><Page /></StrictMode>); setLang('en'); return html; }
+export const misses = () => [...MISS];

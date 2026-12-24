@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/gen.mjs && vite build && vite build --ssr src/ssr.tsx && node scripts/prerender.mjs",
+    "build": "node scripts/ar-build.mjs && node scripts/gen.mjs && vite build && vite build --ssr src/ssr.tsx && node scripts/prerender.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -15,6 +15,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

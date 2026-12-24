@@ -40,9 +40,14 @@ export function PalletStory() {
     const edge = (W: number) => Math.max(Math.max(18, Math.min(56, W * 0.042)), (W - MAXW) / 2);
     /* element positions are read once per resize, never during scrolling (no layout work per frame) */
     let G: Record<string, { t: number; l: number; w: number; h: number }> = {};
+    /* Arabic pages run right to left: the layout below is worked out as if mirrored, then flipped back */
+    const RTL = document.documentElement.dir === 'rtl';
+    let SW = innerWidth;
     const measure = () => {
       const m = (el: HTMLElement | null) => (el ? { t: el.offsetTop, l: el.offsetLeft, w: el.offsetWidth, h: el.offsetHeight } : { t: 0, l: 0, w: 0, h: 0 });
+      SW = sec.current?.offsetWidth || innerWidth;
       G = { c0: m(c0.current), c1: m(c1.current), c2: m(c2.current), card: m(card.current) };
+      if (RTL) for (const k in G) G[k] = { ...G[k], l: SW - G[k].l - G[k].w };
     };
     const key = (el: HTMLElement | null) => (el === c0.current ? 'c0' : el === c1.current ? 'c1' : el === c2.current ? 'c2' : 'card');
     const bottomOf = (el: HTMLElement | null) => { const g = G[key(el)]; return g ? g.t + g.h : 0; };
@@ -51,6 +56,10 @@ export function PalletStory() {
 
     /* where the pallet sits on screen at each stage */
     const frame = (W: number, H: number): R => {
+      const r = frameM(W, H);
+      return RTL ? { ...r, x: W - r.x - r.w } : r;
+    };
+    const frameM = (W: number, H: number): R => {
       const a = ss(0.06, 0.2, P), b = ss(0.76, 0.88, P);
       if (stacked(W, H)) {
         const mm = W <= 700, side = mm ? 14 : 60;
@@ -80,7 +89,7 @@ export function PalletStory() {
       let out = '';
       if (!stk) {
         /* desktop: every part has a tag on the right, joined to the part by a line; the active one is lit */
-        const fr = frame(W, H), x = Math.min(W - TAGW - edge(W), fr.x + fr.w + 50);
+        const fr = frameM(W, H), x = Math.min(W - TAGW - edge(W), fr.x + fr.w + 50);
         const items = STEPS.map((s, i) => ({ s, i, a: v.visiblePoint(s.k, 1) })).filter(it => it.a);
         items.sort((p, q) => p.a.y - q.a.y);
         let last = -1e9;
@@ -89,26 +98,26 @@ export function PalletStory() {
           const y = Math.max(it.a.y, last + 62); last = y;
           const on = it.i === st;
           el.style.opacity = String(vis * (st < 0 || on ? 1 : 0.5));
-          el.style.transform = `translate(${x}px, ${y - 26}px)`;
+          el.style.transform = `translate(${RTL ? W - x - TAGW : x}px, ${y - 26}px)`;
           el.classList.toggle('on', on);
           if (vis > 0.02) {
-            const mx = lerp(it.a.x, x, 0.55);
-            out += `<g class="${on ? 'on' : ''}" opacity="${vis * (st < 0 || on ? 1 : 0.45)}"><path d="M${it.a.x},${it.a.y} L${mx},${y} L${x - 8},${y}"/><circle cx="${it.a.x}" cy="${it.a.y}" r="${on ? 5 : 3.5}"/></g>`;
+            const ex = RTL ? W - x + 8 : x - 8, mx = lerp(it.a.x, ex, 0.55);
+            out += `<g class="${on ? 'on' : ''}" opacity="${vis * (st < 0 || on ? 1 : 0.45)}"><path d="M${it.a.x},${it.a.y} L${mx},${y} L${ex},${y}"/><circle cx="${it.a.x}" cy="${it.a.y}" r="${on ? 5 : 3.5}"/></g>`;
           }
         });
       } else if (st >= 0 && card.current) {
         /* phone: one line from the lit part down to the caption card */
-        const a = v.visiblePoint(STEPS[st].k, 1), cx = (G.card?.l || 0) + 42, cy = (G.card?.t || 0) - 4;
+        const a = v.visiblePoint(STEPS[st].k, 1), cx = RTL ? (card.current.getBoundingClientRect().right - (sec.current?.getBoundingClientRect().left || 0)) - 42 : (G.card?.l || 0) + 42, cy = (G.card?.t || 0) - 4;
         if (a) out += `<g class="on" opacity="${vis}"><path d="M${a.x},${a.y} C${a.x},${(a.y + cy) / 2} ${cx},${(a.y + cy) / 2} ${cx},${cy}"/><circle cx="${a.x}" cy="${a.y}" r="5"/></g>`;
       }
-      const dimO = ss(0.88, 0.96, P);
+      const dimO = ss(0.88, 0.96, P), MM = RTL ? 'مم' : 'mm';
       if (dimO > 0.01) {
         const s = STANDARD, o = 70;
         const seg = (p1: any, p2: any, label: string, off: [number, number]) => `<line class="dim" x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}"/><text x="${(p1.x + p2.x) / 2 + off[0]}" y="${(p1.y + p2.y) / 2 + off[1]}" text-anchor="middle">${label}</text>`;
         const a1 = v.project(-s.L / 2, 0, s.W / 2 + o), a2 = v.project(s.L / 2, 0, s.W / 2 + o);
         const b1 = v.project(s.L / 2 + o, 0, s.W / 2), b2 = v.project(s.L / 2 + o, 0, -s.W / 2);
         const h1 = v.project(s.L / 2 + o, 0, -s.W / 2), h2 = v.project(s.L / 2 + o, s.H, -s.W / 2);
-        out += `<g opacity="${dimO}">${seg(a1, a2, `${s.L} mm`, [0, 24])}${seg(b1, b2, `${s.W} mm`, [28, 16])}${seg(h1, h2, `${s.H} mm`, [36, 4])}</g>`;
+        out += `<g opacity="${dimO}">${seg(a1, a2, `${s.L} ${MM}`, [0, 24])}${seg(b1, b2, `${s.W} ${MM}`, [28, 16])}${seg(h1, h2, `${s.H} ${MM}`, [36, 4])}</g>`;
       }
       svg.current.innerHTML = out;
     };

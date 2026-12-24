@@ -1,3 +1,4 @@
+import { isAr } from '../lib/i18n';
 import { createPortal } from 'react-dom';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { DELIVERY, EMIRATES, HEAT, IMG, PRODUCTS, PRODUCT_KEYS, SELL_ITEMS, SIZES, type ProductKey } from '../lib/data';
@@ -88,7 +89,7 @@ export function QuoteForm({ q, inline, onClose }: { q: QS; inline?: boolean; onC
         <div className="qs-seg" role="group" aria-label="Request type">
           <button type="button" aria-pressed={mode === 'buy'} onClick={() => setMode('buy')}>Buy</button>
           <button type="button" aria-pressed={mode === 'sell'} onClick={() => setMode('sell')}>Sell to us</button>
-          <span className="qs-seg-pill" style={{ transform: mode === 'sell' ? 'translateX(100%)' : 'none' }} />
+          <span className="qs-seg-pill" style={{ transform: mode === 'sell' ? (isAr() ? 'translateX(-100%)' : 'translateX(100%)') : 'none' }} />
         </div>
         {mode === 'buy' ? (
           <div className="qs-grid">

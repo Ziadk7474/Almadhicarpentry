@@ -6,6 +6,7 @@ import { Brand, I, Sprite } from './Icons';
 import { QuoteProvider, useQuote } from './Quote';
 import { CookieConsent, openCookieSettings } from './Cookies';
 import { CTA } from './Sections';
+import { isAr } from '../lib/i18n';
 
 /* reveal on scroll: whatever is already on screen stays visible, the rest fades in once */
 function useReveal() {
@@ -40,19 +41,19 @@ function Nav({ page }: { page: string }) {
   const hideMega = () => { clearTimeout(megaT.current); megaT.current = window.setTimeout(() => setMega(false), 160); };
   const isProd = PRODUCT_PAGE_KEYS.includes(page);
   const { open } = useQuote();
-  const [solid, setSolid] = useState(false), [menu, setMenu] = useState(false), [dark, setDark] = useState(page === 'index');
+  const [solid, setSolid] = useState(false), [menu, setMenu] = useState(false);
   useEffect(() => {
     let tick = false;
     const on = () => {
       if (tick) return; tick = true;
-      requestAnimationFrame(() => { setSolid(scrollY > 20); const h = document.querySelector<HTMLElement>('.hs.dark'); setDark(!!h && scrollY < h.offsetHeight - 60); tick = false; });
+      requestAnimationFrame(() => { setSolid(scrollY > 20); tick = false; });
     };
     on(); addEventListener('scroll', on, { passive: true }); return () => removeEventListener('scroll', on);
   }, []);
   useEffect(() => { document.body.style.overflow = menu ? 'hidden' : ''; document.documentElement.classList.toggle('menu-open', menu); }, [menu]);
   return (
     <>
-      <header className={`nav ${solid || menu ? 'solid' : ''} ${dark && !menu ? 'dark' : ''}`}>
+      <header className={`nav${solid || menu ? ' solid' : ''}`}>
         <div className="wrap nav-in">
           <Brand />
           <nav className="nav-links" aria-label="Main">
@@ -66,6 +67,7 @@ function Nav({ page }: { page: string }) {
             <a href="assets/brochure.pdf" target="_blank" rel="noopener">Brochure</a>
           </nav>
           <div className="nav-r">
+            <a className="nav-lang" href={langHref(page)} hrefLang={isAr() ? 'en' : 'ar'} lang={isAr() ? 'en' : 'ar'} aria-label={isAr() ? 'English version' : 'النسخة العربية'}><I n="globe" s />{isAr() ? 'English' : 'العربية'}</a>
             <a className="nav-ic" href={PHONE_TEL} aria-label={`Call ${PHONE_DISPLAY}`}><I n="phone" s /></a>
             <button className="btn btn-acc btn-sm nav-cta" type="button" onClick={() => open()}>Get a quote</button>
             <button className={`nav-burger ${menu ? 'x' : ''}`} type="button" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}><i /><i /></button>
@@ -99,6 +101,7 @@ function Nav({ page }: { page: string }) {
           ))}
           <a className="sheet-link" href="faq.html">FAQ<I n="arrow" /></a>
           <a className="sheet-link" href="assets/brochure.pdf" target="_blank" rel="noopener">Brochure<I n="download" /></a>
+          <a className="sheet-link sheet-lang" href={langHref(page)} hrefLang={isAr() ? 'en' : 'ar'} lang={isAr() ? 'en' : 'ar'}>{isAr() ? 'English' : 'العربية'}<I n="globe" /></a>
         </nav>
         <div className="sheet-foot">
           <button className="btn btn-acc" type="button" onClick={() => { setMenu(false); open(); }}>Get a quote</button>
@@ -109,10 +112,17 @@ function Nav({ page }: { page: string }) {
   );
 }
 
+/* the same page in the other language */
+const langHref = (page: string) => {
+  const file = page === 'index' || page === '404' ? '' : `${page}.html`;
+  return isAr() ? `../${file}` : `ar/${file}`;
+};
+
 function Footer() {
   const [msg, setMsg] = useState(''), [err, setErr] = useState(false);
   const send = (via: 'wa' | 'mail') => {
     const v = msg.trim(); setErr(!v); if (!v) return;
+    if (isAr()) { via === 'wa' ? openWa(`مرحبًا منجرة الماضي،\n\n${v}`) : openMail('استفسار من الموقع', `السادة فريق منجرة الماضي المحترمين،\n\n${v}\n\nمع خالص التحية`); return; }
     via === 'wa' ? openWa(`Hello ${CO},\n\n${v}`) : openMail('Website enquiry', `Dear ${CO} team,\n\n${v}\n\nKind regards`);
   };
   return (

@@ -46,7 +46,21 @@ function Body({ pg }: { pg: ProductPage }) {
           </aside>
         </div>
       </section>
-      <section className="sec" aria-labelledby="more-t">
+      <section className="sec" aria-labelledby="gk-t">
+        <div className="wrap">
+          <div className="sh" data-r><div><p className="eyebrow">Good to know</p><h2 className="h2" id="gk-t">Before you order</h2></div></div>
+          <div className="guide">
+            {pg.guide.map(([q, a], i) => (
+              <article className="guide-c" key={q} data-r style={{ transitionDelay: `${i * 80}ms` }}>
+                <span className="guide-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{q}</h3>
+                <p>{a}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="sec white" aria-labelledby="more-t">
         <div className="wrap">
           <div className="sh" data-r><div><p className="eyebrow">More products</p><h2 className="h2" id="more-t">You may also need</h2></div><a className="btn btn-line btn-sm" href="products.html">All products<I n="arrow" s className="arr" /></a></div>
           <div className="pgrid four">{others.map(o => <ProductCard key={o.key} k={o.key} />)}</div>

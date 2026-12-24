@@ -1,5 +1,5 @@
 import { Layout } from '../components/Layout';
-import { FAQ, PageHeader, Process, SellBand } from '../components/Sections';
+import { Customers, FAQ, PageHeader, Process, SellBand } from '../components/Sections';
 import { Builder } from '../components/Builder';
 import { UaeMap } from '../components/UaeMap';
 import { I } from '../components/Icons';
@@ -109,6 +109,7 @@ export function About() {
           </div>
         </div>
       </section>
+      <Customers detail />
       <Process sand />
     </Layout>
   );
