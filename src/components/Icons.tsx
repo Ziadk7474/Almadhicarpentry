@@ -1,3 +1,4 @@
+import { LOGO_VB, MARK_VB, LOGO_T, INK, BARS, ORANGE } from '../lib/logo';
 export function Sprite() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
@@ -29,7 +30,8 @@ export function Sprite() {
       <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 4 9 5-9 5-9-5z" /><path d="m3 14 9 5 9-5" /></symbol>
       <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z" /><path d="m9 12 2 2 4-4" /></symbol>
       <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5" /><path d="M4 10h16M9 3v4M15 3v4" /></symbol>
-      <symbol id="logo" viewBox="0 0 478 600"><path fill="#fff" d="M239 28 L452 79 V300 C452 418 342 508 239 568 C136 508 26 418 26 300 V79 Z" /><g fill="#e8501a"><path d="M83 156 H393 V217 H270 V205 H206 V217 H83 Z" /><path d="M83 246 H206 V256 H270 V246 H393 V306 H270 V294 H206 V306 H83 Z" /><path d="M83 334 H206 V344 H270 V334 H393 V395 H270 V383 H206 V395 H83 Z" /></g></symbol>
+      <symbol id="lg" viewBox={LOGO_VB}><g transform={LOGO_T}><path fill="currentColor" d={INK} /><path fill={ORANGE} d={BARS} /></g></symbol>
+      <symbol id="lgm" viewBox={MARK_VB}><g transform={LOGO_T}><path fill="currentColor" d={INK} /><path fill={ORANGE} d={BARS} /></g></symbol>
     </svg>
   );
 }
@@ -41,8 +43,8 @@ export function I({ n, s, className = '' }: { n: string; s?: boolean; className?
 export function Brand() {
   return (
     <a className="brand" href="./">
-      <span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 478 600"><use href="#logo" /></svg></span>
-      <span className="brand-word">Al Madhi<small>Carpentry</small></span>
+      <svg className="brand-logo" viewBox="0 0 2459 941" aria-hidden="true" focusable="false"><use href="#lg" /></svg>
+      <span className="sr">Al Madhi Carpentry</span>
     </a>
   );
 }

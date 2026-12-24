@@ -1,5 +1,6 @@
+import { INK, BARS, ORANGE, WARM } from '../lib/logo';
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
-import { DELIVERY, HEAT, SIZES, CO, PHONE_DISPLAY } from '../lib/data';
+import { DELIVERY, HEAT, SIZES, PHONE_DISPLAY } from '../lib/data';
 import { PRESETS, STANDARD, check, customMessage, specLines, summary, supportH, bottomOf, type Spec, type Order, type Bottom } from '../lib/spec';
 import { openMail, openWa, toast } from '../lib/messages';
 import { I } from './Icons';
@@ -49,11 +50,9 @@ function compose(view: PalletView, s: Spec) {
   const g = x.createRadialGradient(W / 2, 470, 40, W / 2, 470, 760); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#f3eee6'); x.fillStyle = g; x.fillRect(0, 96, W, 780);
   x.drawImage(view.snapshot(W, 780, { x: 150, y: 70, w: W - 300, h: 640 }), 0, 96);
   x.fillStyle = '#1b1815'; x.fillRect(0, 0, W, 96);
-  const grd = x.createLinearGradient(40, 22, 92, 74); grd.addColorStop(0, '#ff8a3d'); grd.addColorStop(1, '#d9480f');
-  x.fillStyle = grd; x.beginPath(); x.arc(66, 48, 26, 0, 7); x.fill();
-  x.fillStyle = '#fff'; x.beginPath(); x.moveTo(66, 32); x.lineTo(79, 36); x.lineTo(79, 50); x.quadraticCurveTo(79, 60, 66, 66); x.quadraticCurveTo(53, 60, 53, 50); x.lineTo(53, 36); x.closePath(); x.fill();
-  x.fillStyle = '#e8501a'; [38, 46, 54].forEach(y => x.fillRect(57, y, 18, 5));
-  x.fillStyle = '#fff'; x.font = '800 30px Jakarta, sans-serif'; x.fillText(CO, 108, 58);
+  /* the real logo, warm white letters and orange boards, 60 px tall in the dark bar */
+  const k = 60 / 941; x.save(); x.translate(40, 18); x.scale(k, k); x.translate(-270, -270); x.translate(0, 1483); x.scale(0.1, -0.1);
+  x.fillStyle = WARM; x.fill(new Path2D(INK)); x.fillStyle = ORANGE; x.fill(new Path2D(BARS)); x.restore();
   x.fillStyle = '#c9bfb2'; x.font = '500 22px Jakarta, sans-serif'; x.textAlign = 'right'; x.fillText(`Custom pallet request  ·  ${PHONE_DISPLAY}`, W - 40, 57); x.textAlign = 'left';
   x.fillStyle = '#1b1815'; x.font = '800 44px Jakarta, sans-serif'; x.fillText(`${s.L} × ${s.W} × ${s.H} mm`, 60, 930);
   const rows = specLines(s).filter(r => r[0] !== 'Size'), sm = summary(s);

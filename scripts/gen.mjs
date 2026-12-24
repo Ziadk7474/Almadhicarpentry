@@ -2,18 +2,40 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { PAGES, BASE } from './pages.mjs';
 mkdirSync('src/entries', { recursive: true });
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const ORG = { '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': BASE + '#business', name: 'Al Madhi Carpentry',
-  description: 'Wooden pallet manufacturer and supplier in Al Sajaa Industrial Area, Sharjah. New, used, heavy duty and custom pallets, plastic pallets, crates and wood shavings, delivered across the UAE.',
-  url: BASE, logo: BASE + 'icon-512.png', image: BASE + 'assets/img/og-home.jpg', telephone: '+971505974922', email: 'almadhicarpentry@yahoo.com', foundingDate: '2003',
-  address: { '@type': 'PostalAddress', streetAddress: 'Al Sajaa Industrial Area', addressLocality: 'Sharjah', addressCountry: 'AE' },
-  areaServed: ['Sharjah', 'Dubai', 'Abu Dhabi', 'Ajman', 'Umm Al Quwain', 'Ras Al Khaimah', 'Fujairah'],
+const ORG = { '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': BASE + '#business', name: 'Al Madhi Carpentry', alternateName: 'Al Madhi',
+  description: 'Wooden pallet manufacturer and supplier in Al Sajaa Industrial Area, Sharjah, UAE, since 2003. New, used, euro, heavy duty and custom pallets, plastic pallets, boxes and crates and wood shavings, with ISPM-15 heat treatment on request and delivery across the UAE.',
+  url: BASE, logo: { '@type': 'ImageObject', url: BASE + 'logo-512.png', width: 512, height: 512 }, image: BASE + 'assets/img/og-home.jpg',
+  telephone: '+971505974922', email: 'almadhicarpentry@yahoo.com', foundingDate: '2003',
+  address: { '@type': 'PostalAddress', streetAddress: 'Al Sajaa Industrial Area', addressLocality: 'Sharjah', addressRegion: 'Sharjah', addressCountry: 'AE' },
+  areaServed: ['Sharjah', 'Dubai', 'Abu Dhabi', 'Ajman', 'Umm Al Quwain', 'Ras Al Khaimah', 'Fujairah'].map(n => ({ '@type': 'City', name: n })),
+  contactPoint: [{ '@type': 'ContactPoint', telephone: '+971505974922', contactType: 'sales', areaServed: 'AE', availableLanguage: ['English', 'Arabic', 'Urdu'] }],
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '06:00', closes: '18:00' }],
+  knowsAbout: ['Wooden pallets', 'Euro pallets', 'Used pallets', 'Heavy duty pallets', 'Custom pallets', 'ISPM-15 heat treatment', 'Plastic pallets', 'Export crates', 'Wood shavings'],
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Pallets and wood packaging', itemListElement: [
+    ['New wooden pallets', 'new-pallets'], ['Used pallets', 'used-pallets'], ['Heavy duty pallets', 'heavy-duty-pallets'], ['Custom pallets', 'custom-pallets'],
+    ['Plastic pallets', 'plastic-pallets'], ['Wooden boxes and crates', 'boxes-and-crates'], ['Pallets for furniture', 'furniture-pallets'], ['Wood shavings', 'wood-shavings']
+  ].map(([n, u]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Product', name: n, url: BASE + u + '.html' } })) },
   sameAs: ['https://www.instagram.com/almadhicarpentry/'] };
+/* search words people in the UAE use, per page (also written into the page text itself) */
+const KW = {
+  index: 'wooden pallets, pallet manufacturer UAE, pallet supplier Sharjah, pallets Dubai, euro pallets, used pallets, heat treated pallets, ISPM-15 pallets, custom pallets, Al Sajaa',
+  products: 'wooden pallets, plastic pallets, wooden crates, export boxes, wood shavings, pallets Sharjah, pallets Dubai',
+  'custom-pallets': 'custom pallets, pallet size, made to order pallets, pallet design, pallet builder, pallets Sharjah',
+  'new-pallets': 'new pallets, wooden pallets, euro pallets, 100 x 120 pallet, heat treated pallets, ISPM-15, pallets Dubai',
+  'used-pallets': 'used pallets, second hand pallets, cheap pallets, pallets for sale Sharjah, used pallets Dubai',
+  'heavy-duty-pallets': 'heavy duty pallets, strong pallets, pallets for steel, export pallets, pallets UAE',
+  'plastic-pallets': 'plastic pallets, used plastic pallets, plastic pallets Sharjah, plastic pallets Dubai',
+  'boxes-and-crates': 'wooden boxes, export crates, wooden crates, machinery crates, packing boxes Sharjah',
+  'furniture-pallets': 'pallet furniture, pallet sofa, pallet table, sanded pallets, pallets for decor',
+  'wood-shavings': 'wood shavings, wood shavings sacks, animal bedding, wood shavings Sharjah',
+  'we-buy': 'buy used pallets, sell pallets, scrap pallets, used timber, pallet buyers UAE',
+  delivery: 'pallet delivery, pallets Dubai, pallets Abu Dhabi, pallets Ajman, pallets UAE',
+};
 for (const [slug, imp, , title, desc, og = 'og.jpg'] of PAGES) {
   writeFileSync(`src/entries/${slug}.page.tsx`, `${imp}\nexport default Page;\n`);
   writeFileSync(`src/entries/${slug}.tsx`, `import { StrictMode } from 'react';\nimport { hydrateRoot } from 'react-dom/client';\nimport '../styles.css';\nimport '../parts.css';\nimport Page from './${slug}.page';\n\nhydrateRoot(document.getElementById('root')!, <StrictMode><Page /></StrictMode>);\n`);
   const canon = BASE + (slug === 'index' ? '' : slug + '.html');
-  const ld = slug === 'index' ? [ORG, { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Al Madhi Carpentry', url: BASE }]
+  const ld = slug === 'index' ? [ORG, { '@context': 'https://schema.org', '@type': 'WebSite', '@id': BASE + '#website', name: 'Al Madhi Carpentry', alternateName: ['Al Madhi', 'almadhicarpentry.com'], url: BASE, inLanguage: 'en', publisher: { '@id': BASE + '#business' } }]
     : slug === '404' ? [] : [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: BASE }, { '@type': 'ListItem', position: 2, name: title.split(' | ')[0], item: canon }] }];
   const h1 = title.split(' | ')[0];
   writeFileSync(`${slug}.html`, `<!DOCTYPE html>
@@ -25,17 +47,25 @@ for (const [slug, imp, , title, desc, og = 'og.jpg'] of PAGES) {
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-${slug === '404' ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" href="${canon}">
+${KW[slug] ? `<meta name="keywords" content="${esc(KW[slug])}">\n` : ''}${slug !== '404' ? '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">\n<meta name="geo.region" content="AE-SH">\n<meta name="geo.placename" content="Al Sajaa, Sharjah">\n' : ''}${slug === '404' ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" href="${canon}">
 <meta name="theme-color" content="#f7f4ef">
+<meta name="application-name" content="Al Madhi Carpentry">
+<meta name="apple-mobile-web-app-title" content="Al Madhi">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Al Madhi Carpentry">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canon}">
 <meta property="og:image" content="${BASE}assets/img/${og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Al Madhi Carpentry logo with a wooden pallet">
+<meta property="og:locale" content="en_AE">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>

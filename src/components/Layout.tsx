@@ -121,7 +121,8 @@ function Footer() {
         <div className="foot-top">
           <div className="foot-brand">
             <Brand />
-            <p>Wooden pallet maker in Al Sajaa, Sharjah, since 2003. New, used and custom pallets, delivered across the UAE.</p>
+            <p>Wooden pallet manufacturer and supplier in Al Sajaa, Sharjah, since 2003. New, used, euro, heavy duty and custom pallets, with ISPM-15 heat treatment on request.</p>
+            <p className="foot-areas">Delivering pallets to Sharjah, Dubai, Abu Dhabi, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah.</p>
             <div className="socials">
               <a href={INSTAGRAM} target="_blank" rel="noopener" aria-label="Instagram"><I n="insta" /></a>
               <button type="button" onClick={waGeneral} aria-label="WhatsApp"><I n="wa" /></button>

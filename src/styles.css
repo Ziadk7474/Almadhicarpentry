@@ -877,3 +877,17 @@ html.r-on [data-r]:not(.in) { will-change: opacity, transform; }
 .rise.d4 { animation-delay: .32s; }
 .hs-facts { margin-top: 40px; padding-top: 22px; border-top: 1px solid rgba(40, 28, 18, .09); gap: 10px 26px; }
 .hs-facts .i { width: 17px; height: 17px; }
+
+/* ================= LOGO ================= */
+.brand { gap: 0; line-height: 0; }
+.brand-logo { display: block; height: 40px; width: auto; aspect-ratio: 2459 / 941; color: #1b1815; overflow: visible; }
+.nav .brand { margin-left: 14px; }
+.nav .brand-logo { height: 46px; }
+.nav.dark .brand-logo { color: #fff6ec; }
+.foot .brand-logo { height: 62px; color: #fff6ec; }
+.sheet .brand-logo, .msheet .brand-logo { height: 38px; }
+@media (max-width: 700px) { .nav .brand { margin-left: 8px; } .nav .brand-logo { height: 36px; } .foot .brand-logo { height: 54px; } }
+@media (hover: hover) { .brand:hover .brand-logo { opacity: .86; } }
+.brand-logo { transition: opacity .2s ease; }
+
+.foot-brand p.foot-areas { margin-top: -8px; font-size: 13px; color: #8f8578; }

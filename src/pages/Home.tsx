@@ -56,7 +56,7 @@ export default function Home() {
       <section className="sec" aria-labelledby="prod-t">
         <div className="wrap">
           <div className="sh" data-r>
-            <div><p className="eyebrow">Products</p><h2 className="h2" id="prod-t">What we make in our yard</h2></div>
+            <div><p className="eyebrow">Products</p><h2 className="h2" id="prod-t">Pallets and wood products made in Sharjah</h2></div>
             <a className="btn btn-line btn-sm" href="products.html">All products<I n="arrow" s className="arr" /></a>
           </div>
           <div className="pgrid four">{(['new', 'used', 'heavy', 'custom'] as const).map(k => <ProductCard key={k} k={k} />)}</div>
@@ -69,7 +69,7 @@ export default function Home() {
           <div className="about">
             <div data-r>
               <p className="eyebrow">About us</p>
-              <h2 className="sr" id="about-t">About Al Madhi Carpentry</h2>
+              <h2 className="sr" id="about-t">About Al Madhi Carpentry, pallet manufacturer in Sharjah, UAE</h2>
               <p className="statement">Since 2003, we have made and supplied wooden pallets from our own yard in Al Sajaa, Sharjah. New pallets are cut and nailed by our own team. Used pallets are inspected and graded before they leave the yard.</p>
               <div className="btns" style={{ marginTop: 28 }}>
                 <a className="btn btn-ink" href="about.html">More about us<I n="arrow" s className="arr" /></a>

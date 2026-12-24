@@ -201,9 +201,9 @@ export function PalletStory() {
         </div>
 
         <div className="hs-copy c0" ref={c0}>
-          <p className="eyebrow rise">Pallet maker in Al Sajaa, Sharjah, since 2003</p>
+          <p className="eyebrow rise">Pallet manufacturer in Sharjah since 2003</p>
           <h1 className="display rise solid" id="h1">Wooden pallets built for every load</h1>
-          <p className="lead rise d2">New, used and custom pallets, made in our own yard and delivered across the UAE.</p>
+          <p className="lead rise d2">New, used, euro and custom wooden pallets, made in our own yard and delivered to Dubai, Abu Dhabi and across the UAE.</p>
           <div className="btns rise d3">
             <a className="btn btn-acc" href="custom-pallets.html"><I n="cube" s />Build your pallet</a>
             <a className="btn btn-line" href="products.html">View products<I n="arrow" s className="arr" /></a>
