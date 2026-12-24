@@ -53,7 +53,6 @@ export default function Home() {
     <Layout page="index">
       <PalletStory />
       <Facts />
-      <Customers />
       <section className="sec" aria-labelledby="prod-t">
         <div className="wrap">
           <div className="sh" data-r>
@@ -98,6 +97,7 @@ export default function Home() {
           <div data-r><FAQ /></div>
         </div>
       </section>
+      <Customers />
     </Layout>
   );
 }

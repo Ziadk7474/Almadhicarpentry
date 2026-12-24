@@ -214,15 +214,15 @@ export function FAQ() {
 
 /* ---------- our regular customers ---------- */
 const CUSTOMERS = [
-  { k: 'consent', logo: 'consent.svg', w: 400, h: 178, name: 'Consent FZCO', alt: 'Consent FZCO logo', tag: '20 years, five branches',
-    short: 'Consent FZCO has bought its pallets from us for 20 years, for all five of its branches. A partnership built on steady supply and trust.',
-    long: 'Consent FZCO has ordered from us for 20 years, and today we supply all five of its branches. That kind of trust is earned one delivery at a time: the right pallets, on the agreed day, every time.' },
+  { k: 'consent', logo: 'consent.svg', w: 400, h: 178, name: 'Consent FZCO', alt: 'Consent FZCO logo', tag: 'Jebel Ali Free Zone, Dubai',
+    short: 'A valued partner for two decades. We supply pallets to all five Consent FZCO branches.',
+    long: 'Consent FZCO has been our customer for 20 years. Today we supply pallets to all five of its branches, with consistent quality and reliable delivery.' },
   { k: 'total', logo: 'totalenergies.webp', w: 720, h: 524, name: 'TotalEnergies Marketing Middle East FZE', alt: 'TotalEnergies logo', tag: 'Global energy company',
-    short: 'TotalEnergies Marketing Middle East FZE orders from us regularly, and we are proud of a very good working relationship built on supply they can count on.',
-    long: 'TotalEnergies Marketing Middle East FZE, part of TotalEnergies, one of the world\u2019s major energy companies, orders from us regularly. We value a very good business relationship with their team, built on clear quotes and reliable delivery.' },
+    short: 'A regular customer, and a business relationship we value highly.',
+    long: 'TotalEnergies Marketing Middle East FZE, part of the global TotalEnergies group, orders from us regularly. We value an excellent business relationship with their team.' },
   { k: 'sharlu', logo: 'sharlu.webp', w: 640, h: 653, name: 'Sharjah National Lube Oil Co. LLC (Sharlu)', alt: 'Sharlu logo', tag: 'UAE lubricants maker since 1975',
-    short: 'Sharjah National Lube Oil Co. LLC, known as Sharlu, is a regular customer and a business relationship we value highly.',
-    long: 'Sharjah National Lube Oil Co. LLC, known as Sharlu, has made lubricants in the UAE since 1975. It is a regular customer, and a relationship we value highly.' },
+    short: 'A regular customer, with an excellent working relationship.',
+    long: 'Sharjah National Lube Oil Co. LLC, known as Sharlu, has manufactured lubricants in the UAE since 1975. It is a regular customer, and we are proud of the excellent relationship we share.' },
 ];
 export function Customers({ detail = false }: { detail?: boolean }) {
   return (
@@ -230,9 +230,9 @@ export function Customers({ detail = false }: { detail?: boolean }) {
       <div className="wrap">
         <div className="sh" data-r>
           <div>
-            <p className="eyebrow">{detail ? 'Our customers' : 'Trusted by'}</p>
-            <h2 className="h2" id="cust-t">{detail ? 'The companies that keep coming back' : 'Regular customers, long relationships'}</h2>
-            <p className="lead">{detail ? 'Most of our work comes from customers who order again and again. These are three of the biggest, and we are proud of every one of these relationships.' : 'Some of the best known companies in the UAE have relied on our pallets for years.'}</p>
+            <p className="eyebrow">Our customers</p>
+            <h2 className="h2" id="cust-t">{detail ? 'Companies we are proud to serve' : 'Trusted by leading companies in the UAE'}</h2>
+            {!detail && <p className="lead">We are proud to supply pallets to some of the leading companies in the region.</p>}
           </div>
         </div>
         <div className={`cust-grid${detail ? ' rows' : ''}`}>
@@ -247,7 +247,7 @@ export function Customers({ detail = false }: { detail?: boolean }) {
             </article>
           ))}
         </div>
-        <p className="cust-more" data-r>{detail ? 'We also supply many other businesses across the UAE, from small workshops to large warehouses.' : 'We also supply many other businesses across the UAE.'}</p>
+        <p className="cust-more" data-r>We also serve many other businesses across the UAE.</p>
       </div>
     </section>
   );
