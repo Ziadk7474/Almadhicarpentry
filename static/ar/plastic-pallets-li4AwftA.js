@@ -1,1 +1,0 @@
-import{i as e,n as t}from"../react-BeH59Eyx.js";import{N as n,O as r,g as i}from"../Layout-rldrSj6Y.js";import{n as a,t as o}from"../ar-CU3kSMa6.js";import{t as s}from"../plastic-pallets.page-D_unb5iR.js";var c=e(),l=t();n(`ar`,a,o),window.__arMiss=r,l.hydrateRoot(document.getElementById(`root`),i(c.StrictMode,{children:i(s,{})}));

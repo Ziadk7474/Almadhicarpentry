@@ -1,1 +1,0 @@
-import{t as e}from"./Legal-CSdMisUX.js";import{g as t}from"./Layout-rldrSj6Y.js";var n=()=>t(e,{slug:`accessibility`});export{n as t};

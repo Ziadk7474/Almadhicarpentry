@@ -1,0 +1,1 @@
+import{t as e}from"./ProductDetail-RZpueWYz.js";import{g as t}from"./Layout-CbyxDaO2.js";var n=()=>t(e,{slug:`used-pallets`});export{n as t};

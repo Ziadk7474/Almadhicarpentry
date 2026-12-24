@@ -1,0 +1,1 @@
+import{t as e}from"./Legal-BvZiS8Un.js";import{g as t}from"./Layout-CbyxDaO2.js";var n=()=>t(e,{slug:`privacy`});export{n as t};
