@@ -212,47 +212,6 @@ export function FAQ() {
   );
 }
 
-/* ---------- our regular customers ---------- */
-const CUSTOMERS = [
-  { k: 'consent', logo: 'consent.svg', w: 400, h: 178, name: 'Consent FZCO', alt: 'Consent FZCO logo', tag: 'Jebel Ali Free Zone, Dubai',
-    short: 'A valued partner for two decades. We supply pallets to all five Consent FZCO branches.',
-    long: 'Consent FZCO has been our customer for 20 years. Today we supply pallets to all five of its branches, with consistent quality and reliable delivery.' },
-  { k: 'total', logo: 'totalenergies.webp', w: 720, h: 524, name: 'TotalEnergies Marketing Middle East FZE', alt: 'TotalEnergies logo', tag: 'Global energy company',
-    short: 'A regular customer, and a business relationship we value highly.',
-    long: 'TotalEnergies Marketing Middle East FZE, part of the global TotalEnergies group, orders from us regularly. We value an excellent business relationship with their team.' },
-  { k: 'sharlu', logo: 'sharlu.webp', w: 640, h: 653, name: 'Sharjah National Lube Oil Co. LLC (Sharlu)', alt: 'Sharlu logo', tag: 'UAE lubricants maker since 1975',
-    short: 'A regular customer, with an excellent working relationship.',
-    long: 'Sharjah National Lube Oil Co. LLC, known as Sharlu, has manufactured lubricants in the UAE since 1975. It is a regular customer, and we are proud of the excellent relationship we share.' },
-];
-export function Customers({ detail = false }: { detail?: boolean }) {
-  return (
-    <section className={`sec cust${detail ? ' white' : ''}`} aria-labelledby="cust-t">
-      <div className="wrap">
-        <div className="sh" data-r>
-          <div>
-            <p className="eyebrow">Our customers</p>
-            <h2 className="h2" id="cust-t">{detail ? 'Companies we are proud to serve' : 'Trusted by leading companies in the UAE'}</h2>
-            {!detail && <p className="lead">We are proud to supply pallets to some of the leading companies in the region.</p>}
-          </div>
-        </div>
-        <div className={`cust-grid${detail ? ' rows' : ''}`}>
-          {CUSTOMERS.map((c, i) => (
-            <article className={`cust-c c-${c.k}`} key={c.k} data-r style={{ transitionDelay: `${i * 110}ms` }}>
-              <div className="cust-logo"><img src={IMG(c.logo)} alt={c.alt} width={c.w} height={c.h} loading="lazy" decoding="async" /></div>
-              <div className="cust-tx">
-                <p className="cust-tag">{c.tag}</p>
-                <h3>{c.name}</h3>
-                <p>{detail ? c.long : c.short}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <p className="cust-more" data-r>We also serve many other businesses across the UAE.</p>
-      </div>
-    </section>
-  );
-}
-
 /* ---------- a short, gentle guide to choosing a pallet ---------- */
 export function PalletGuide() {
   const items: [string, string, string][] = [

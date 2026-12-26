@@ -845,39 +845,6 @@ html.r-on [data-r]:not(.in) { will-change: opacity, transform; }
 @media (min-width: 701px) { .hs:not(.stack) .hs-copy.c0 { bottom: var(--sv); } }
 @media (max-width: 700px) { .hs.stack .stepc.m, .hs.stack.light .stepc.m { bottom: calc(16px + env(safe-area-inset-bottom) + var(--sv)); } }
 
-/* ================= CUSTOMERS ================= */
-.cust-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 8px; }
-.cust-c { position: relative; display: flex; flex-direction: column; border-radius: var(--r-xl); background: var(--white); box-shadow: var(--sh-1); overflow: hidden; transition: transform .5s var(--e-out), box-shadow .5s var(--e-out), opacity .8s var(--e-out); }
-.sec.white .cust-c { background: var(--bg); box-shadow: none; }
-.cust-logo { height: 168px; display: grid; place-items: center; padding: 26px 34px; background: linear-gradient(180deg, #fff, #fbf8f4); border-bottom: 1px solid var(--line); }
-.cust-logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform .7s var(--e-out); }
-.c-consent .cust-logo img { max-height: 92px; border-radius: 6px; }
-.c-total .cust-logo img { max-height: 104px; }
-.c-sharlu .cust-logo img { max-height: 118px; }
-.cust-tx { padding: 24px 26px 28px; }
-.cust-tag { margin: 0; font-size: 12.5px; font-weight: 650; letter-spacing: .02em; color: var(--acc-ink); }
-.cust-tx h3 { margin: 6px 0 8px; font-size: 21px; font-weight: 760; letter-spacing: -.025em; }
-.cust-tx p:last-child { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
-.cust-more { margin: 26px 0 0; text-align: center; font-size: 14.5px; color: var(--ink-3); }
-/* logos rise into place a little after their card */
-html.r-on .cust-c[data-r]:not(.in) .cust-logo img { transform: translateY(14px) scale(.94); }
-@media (hover: hover) {
-  .cust-c:hover { transform: translateY(-6px); box-shadow: 0 0 0 1.5px rgba(232, 80, 26, .22), 0 26px 60px -30px rgba(48, 32, 16, .45); }
-  .cust-c:hover .cust-logo img { transform: scale(1.05); }
-}
-/* About page: wider rows, logo beside the words */
-.cust-grid.rows { grid-template-columns: 1fr; gap: 16px; }
-.cust-grid.rows .cust-c { flex-direction: row; align-items: stretch; }
-.cust-grid.rows .cust-logo { flex: 0 0 min(36%, 360px); height: auto; min-height: 190px; border-bottom: 0; border-right: 1px solid var(--line); }
-.cust-grid.rows .cust-tx { align-self: center; padding: 30px clamp(24px, 3.5vw, 48px); max-width: 720px; }
-.cust-grid.rows .cust-tx h3 { font-size: 24px; }
-@media (max-width: 960px) { .cust-grid { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; } }
-@media (max-width: 700px) {
-  .cust-grid.rows .cust-c { flex-direction: column; }
-  .cust-grid.rows .cust-logo { flex: none; min-height: 0; height: 150px; border-right: 0; border-bottom: 1px solid var(--line); }
-  .cust-logo { height: 140px; }
-}
-
 /* ================= GUIDES ================= */
 .pguide, .guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .pguide-c, .guide-c { padding: 26px 26px 28px; border-radius: var(--r-xl); background: var(--white); box-shadow: var(--sh-1); }
@@ -894,3 +861,26 @@ html.r-on .cust-c[data-r]:not(.in) .cust-logo img { transform: translateY(14px) 
 @media (hover: hover) { .nav-lang:hover { background: #fff; color: var(--ink); } }
 @media (max-width: 1080px) { .nav-r .nav-lang { height: 38px; padding: 0 12px; font-size: 13.5px; } .nav-r .nav-lang .i { display: none; } }
 .sheet-lang[lang="ar"] { font-family: "Plex Arabic", var(--font); }
+
+/* ================= SHADOWS: one simple family everywhere =================
+   cards: 2px 4px 12px at 8% black; on hover: 2px 4px 16px at 16% black */
+:root {
+  --sh-card: 2px 4px 12px rgba(0, 0, 0, .08);
+  --sh-hover: 2px 4px 16px rgba(0, 0, 0, .16);
+  --sh-soft: var(--sh-card); --sh-1: var(--sh-card); --sh-2: var(--sh-hover);
+}
+.pcard, .step, .svc, .sell, .sell-step, .dl-panel, .map, .times, .mv > div, .founder, .ccard, .qcard, .bcard, .bv, .teaser-view, .founder-fig, .pd-card, .prose, .bsum, .map-card, .bv-read, .pl,
+.ph-img, .pguide-c, .guide-c, .ck, .presets button, .map-zoom button { box-shadow: var(--sh-card); }
+.pcard, .ccard, .svc, .step, .sell, .presets button, .map-zoom button { transition: transform .45s var(--e-out), box-shadow .3s ease; }
+@media (hover: hover) {
+  .pcard:hover, .ccard:hover, .svc:hover, .presets button:hover, .map-zoom button:hover { box-shadow: var(--sh-hover); }
+}
+/* things that float above the page use the stronger one */
+.dock, .mega-in, .toast, .qm-dialog, .ckp-panel { box-shadow: var(--sh-hover); }
+.nav, .nav.solid { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .65), var(--sh-card); }
+.btn-line { box-shadow: inset 0 0 0 1px var(--line-2), var(--sh-card); }
+.btn-line:hover { box-shadow: inset 0 0 0 1px rgba(84, 58, 30, .24), var(--sh-hover); }
+.hs.light .ptag { box-shadow: var(--sh-card); }
+.hs.light .ptag.on { box-shadow: 0 0 0 1.5px rgba(232, 80, 26, .55), var(--sh-hover); }
+.hs-hint, .nav-lang { box-shadow: var(--sh-card); }
+.seg button[aria-checked="true"], .qs-seg-pill { box-shadow: var(--sh-card); }

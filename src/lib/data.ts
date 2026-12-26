@@ -1,5 +1,5 @@
 export const CO = 'Al Madhi Carpentry';
-export const PHONE_DISPLAY = '050 597 4922';
+export const PHONE_DISPLAY = '+971 50 597 4922';
 export const PHONE_TEL = 'tel:+971505974922';
 export const WA_NO = '971505974922';
 export const EMAIL = 'almadhicarpentry@yahoo.com';

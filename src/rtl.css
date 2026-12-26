@@ -49,8 +49,6 @@ html[lang="ar"] :is(h1, h2, h3, .display, .h2, .h3) { line-height: 1.35; }
 [dir="rtl"] .bdet summary i { margin-right: 5px; margin-left: auto; }
 [dir="rtl"] .founder-tx .fsig .fbadge { margin-left: 0; margin-right: auto; }
 @media (max-width: 420px) { [dir="rtl"] .founder-tx .fsig .fbadge { margin-right: 0; } }
-[dir="rtl"] .cust-grid.rows .cust-logo { border-right: 0; border-left: 1px solid var(--line); }
-@media (max-width: 700px) { [dir="rtl"] .cust-grid.rows .cust-logo { border-left: 0; } }
 /* quote sheet and cookie notice */
 [dir="rtl"] .qs-x { margin-left: 0; margin-right: auto; }
 [dir="rtl"] .qs-seg-pill { left: auto; right: 4px; }
