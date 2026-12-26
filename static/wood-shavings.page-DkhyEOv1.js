@@ -1,0 +1,1 @@
+import{t as e}from"./ProductDetail-C45rSIEp.js";import{h as t}from"./Layout-V4rQkhh1.js";var n=()=>t(e,{slug:`wood-shavings`});export{n as t};

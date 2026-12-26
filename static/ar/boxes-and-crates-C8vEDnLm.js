@@ -1,0 +1,1 @@
+import{i as e,n as t}from"../react-BeH59Eyx.js";import{D as n,M as r,h as i}from"../Layout-V4rQkhh1.js";import{n as a,t as o}from"../ar-DOQx7WSp.js";import{t as s}from"../boxes-and-crates.page-CYyStf1i.js";var c=e(),l=t();r(`ar`,a,o),window.__arMiss=n,l.hydrateRoot(document.getElementById(`root`),i(c.StrictMode,{children:i(s,{})}));

@@ -1,0 +1,1 @@
+import{i as e,n as t}from"./react-BeH59Eyx.js";import{h as n}from"./Layout-V4rQkhh1.js";import{t as r}from"./cookies.page-DVCLu7j7.js";var i=e();t().hydrateRoot(document.getElementById(`root`),n(i.StrictMode,{children:n(r,{})}));

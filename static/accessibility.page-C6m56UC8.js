@@ -1,0 +1,1 @@
+import{t as e}from"./Legal-BMIAER4j.js";import{h as t}from"./Layout-V4rQkhh1.js";var n=()=>t(e,{slug:`accessibility`});export{n as t};
